@@ -1,0 +1,20 @@
+name: Ayna hız testi
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Debian ayna hızları
+        run: |
+          for m in \
+            "http://debian.osuosl.org/debian/" \
+            "http://deb.debian.org/debian/" \
+            "https://deb.debian.org/debian/" \
+            "http://ftp.us.debian.org/debian/" \
+            "http://mirror.steadfastnet.com/debian/" \
+            "http://mirrors.edge.kernel.org/debian/" \
+            "https://mirrors.kernel.org/debian/"; do
+            T=$(curl -s -o /dev/null -w "%{time_total}" --max-time 20 "${m}dists/bookworm/main/binary-amd64/Packages.gz" 2>/dev/null || echo "TIMEOUT")
+            C=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "${m}dists/bookworm/Release" 2>/dev/null || echo "ERR")
+            printf "%-50s code=%s time=%ss\n" "$m" "$C" "$T"
+          done
