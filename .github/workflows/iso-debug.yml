@@ -1,0 +1,105 @@
+name: Gen OS — ISO (günlük görünür)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Mod'
+        required: true
+        default: 'full'
+        type: choice
+        options: [full, minimal]
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.genos-logs/**'
+      - 'out/**'
+
+permissions:
+  contents: write
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Git kimliği
+        run: |
+          git config user.name "GenOS Builder"
+          git config user.email "builder@genos.dev"
+
+      - name: Araçları kur
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            debootstrap squashfs-tools xorriso mtools dosfstools \
+            isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin \
+            grub2-common rsync wget curl ca-certificates zstd
+          for t in debootstrap mksquashfs xorriso mformat grub-mkstandalone; do
+            printf "%-18s %s\n" "$t" "$(command -v $t || echo YOK)"
+          done | tee /tmp/tools.txt
+          cat /tmp/tools.txt
+
+      - name: ISO derle (canlı günlük)
+        run: |
+          mkdir -p .genos-logs
+          git pull --rebase --autostash origin main 2>/dev/null || true
+          {
+            echo "## Ortam"
+            date -u
+            df -h / | tail -1
+            free -h | head -2
+            echo
+            echo "## Araçlar"
+            cat /tmp/tools.txt
+            echo
+            echo "## Derleme başlangıç: $(date -u)"
+          } > .genos-logs/build.log
+          git add .genos-logs/build.log
+          git commit -m "log: derleme başladı" || true
+          git push origin HEAD:main || echo "push atlandı"
+
+          set +e
+          GENOS_MINIMAL="$([ "${{ inputs.mode }}" = "minimal" ] && echo 1 || echo 0)" \
+            sudo -E ./build/make-iso.sh >> .genos-logs/build.log 2>&1
+          EXIT=$?
+          set -e
+          echo "" >> .genos-logs/build.log
+          echo "## Derleme bitiş: $(date -u) — çıkış kodu: $EXIT" >> .genos-logs/build.log
+          tail -80 .genos-logs/build.log
+          git add .genos-logs/build.log
+          git commit -m "log: derleme bitti (exit=$EXIT)" || true
+          git push origin HEAD:main || echo "push atlandı"
+          if [ "$EXIT" != "0" ]; then
+            echo "::error::Derleme başarısız (exit=$EXIT). Günlük: .genos-logs/build.log"
+            exit "$EXIT"
+          fi
+
+      - name: ISO doğrula
+        if: success()
+        run: |
+          ISO=$(ls -1 out/*.iso | head -1)
+          ls -lh "$ISO"
+          xorriso -indev "$ISO" -report_el_torito plain 2>/dev/null | head -12
+          sha256sum "$ISO" | tee .genos-logs/sha256.txt
+          git add .genos-logs/sha256.txt
+          git commit -m "log: ISO hazır" || true
+          git push origin HEAD:main || true
+
+      - name: Artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: genos-iso-${{ github.run_number }}
+          path: |
+            out/*.iso
+            out/*.sha256
+          retention-days: 30
+          compression-level: 0
