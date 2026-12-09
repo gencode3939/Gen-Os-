@@ -1,0 +1,258 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Gen OS — GTK3 Tema: GenOS-Dark
+   Genel GTK uygulamalarının Gen OS'a ait görünmesini sağlar.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@define-color gen_mint   #3DDC97;
+@define-color gen_cyan   #22C3E6;
+@define-color gen_violet #7C5CFF;
+@define-color gen_rose   #FF6FB5;
+@define-color gen_gold   #FFD37A;
+
+@define-color bg_0 #05070E;
+@define-color bg_1 #0A1122;
+@define-color bg_2 #101A2E;
+@define-color bg_3 #16233B;
+@define-color bg_4 #1E2E4A;
+
+@define-color fg_1 #F2F6FC;
+@define-color fg_2 #A9B7CC;
+@define-color fg_3 #6E7E96;
+
+@define-color line        alpha(#FFFFFF, 0.075);
+@define-color line_strong alpha(#FFFFFF, 0.16);
+
+@define-color accent      @gen_mint;
+@define-color accent_bg   alpha(#3DDC97, 0.14);
+@define-color ok          #3DDC97;
+@define-color warn        #FFB547;
+@define-color err         #FF5C7A;
+@define-color info        #22C3E6;
+
+/* ── Temel ─────────────────────────────────────────────────── */
+* {
+  outline: none;
+  -GtkWidget-focus-line-width: 0;
+  -GtkWidget-focus-padding: 0;
+}
+
+window, .background {
+  background-color: @bg_1;
+  color: @fg_1;
+  font-family: "Inter", "DejaVu Sans", sans-serif;
+  font-size: 10pt;
+}
+
+window.dialog .background { background-color: @bg_2; }
+
+/* ── Etiketler ─────────────────────────────────────────────── */
+label { color: @fg_1; }
+label:disabled { color: @fg_3; }
+.dim-label, label.dim-label { color: @fg_2; }
+
+/* ── Butonlar ──────────────────────────────────────────────── */
+button {
+  background-image: none;
+  background-color: @bg_3;
+  border: 1px solid @line;
+  border-radius: 9px;
+  color: @fg_1;
+  padding: 6px 14px;
+  transition: all 120ms ease;
+  box-shadow: 0 1px 1px alpha(#000, 0.25);
+}
+button:hover  { background-color: @bg_4; border-color: @line_strong; }
+button:active, button:checked { background-color: alpha(#3DDC97, 0.20); color: @accent; }
+button:disabled { background-color: alpha(#FFFFFF, 0.03); color: @fg_3; }
+button:focus { box-shadow: 0 0 0 3px alpha(#3DDC97, 0.22); }
+
+button.suggested-action {
+  background-color: @accent;
+  background-image: linear-gradient(135deg, #3DDC97, #22C3E6);
+  color: #04121A;
+  border: none;
+  font-weight: 600;
+}
+button.suggested-action:hover { filter: brightness(1.07); }
+
+button.destructive-action {
+  background-color: alpha(#FF5C7A, 0.16);
+  border-color: alpha(#FF5C7A, 0.4);
+  color: @err;
+}
+button.destructive-action:hover { background-color: alpha(#FF5C7A, 0.26); }
+
+button.flat {
+  background: transparent; border-color: transparent; box-shadow: none;
+}
+button.flat:hover { background-color: alpha(#FFFFFF, 0.07); }
+
+/* ── Giriş alanları ────────────────────────────────────────── */
+entry {
+  background-color: @bg_2;
+  border: 1px solid @line;
+  border-radius: 9px;
+  color: @fg_1;
+  padding: 7px 11px;
+  caret-color: @accent;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+entry:focus { border-color: alpha(#3DDC97, 0.55); box-shadow: 0 0 0 3px alpha(#3DDC97, 0.13); }
+entry:disabled { color: @fg_3; background-color: alpha(#FFFFFF, 0.02); }
+entry.error { border-color: @err; }
+
+textview text, textarea {
+  background-color: @bg_1; color: @fg_1; caret-color: @accent;
+}
+textview text selection, entry selection { background-color: alpha(#3DDC97, 0.32); color: @fg_1; }
+
+/* ── Onay kutuları / radyo ────────────────────────────────── */
+checkbutton, radiobutton { color: @fg_1; }
+check { background-color: @bg_3; border: 1px solid @line_strong; border-radius: 5px; }
+check:checked {
+  background-image: linear-gradient(135deg, #3DDC97, #22C3E6);
+  border-color: transparent;
+  color: #04121A;
+}
+radio { background-color: @bg_3; border: 1px solid @line_strong; border-radius: 50%; }
+radio:checked { background-color: @accent; border-color: @accent; }
+
+/* ── Anahtarlar ───────────────────────────────────────────── */
+switch {
+  background-color: alpha(#FFFFFF, 0.12);
+  border: none; border-radius: 99px;
+  transition: background-color 160ms ease;
+}
+switch:checked { background-color: @accent; }
+switch slider { background-color: #fff; border-radius: 99px; min-width: 18px; min-height: 18px; margin: 2px; }
+
+/* ── Kaydırıcılar ─────────────────────────────────────────── */
+scale trough {
+  background-color: alpha(#FFFFFF, 0.12);
+  border-radius: 99px; min-height: 4px;
+}
+scale highlight { background-color: @accent; border-radius: 99px; }
+scale slider {
+  background-color: #FFFFFF; border-radius: 50%;
+  min-width: 14px; min-height: 14px;
+  box-shadow: 0 1px 4px alpha(#000, 0.4);
+}
+
+/* ── Kaydırma çubukları ──────────────────────────────────── */
+scrollbar { background-color: transparent; }
+scrollbar trough { background-color: transparent; }
+scrollbar slider {
+  background-color: alpha(#FFFFFF, 0.12);
+  border-radius: 99px; min-width: 8px; min-height: 8px;
+  border: 2px solid transparent; background-clip: content-box;
+}
+scrollbar slider:hover { background-color: alpha(#FFFFFF, 0.22); }
+
+/* ── Liste / ağaç ─────────────────────────────────────────── */
+treeview.view, list {
+  background-color: @bg_1;
+  color: @fg_1;
+  border: none;
+}
+treeview.view:selected, list row:selected {
+  background-color: alpha(#3DDC97, 0.16);
+  color: @fg_1;
+}
+treeview.view:hover, list row:hover { background-color: alpha(#FFFFFF, 0.04); }
+treeview.view header button {
+  background-color: @bg_2; border: none; border-bottom: 1px solid @line;
+  border-radius: 0; box-shadow: none; color: @fg_2; font-weight: 600;
+}
+list separator, treeview.view.separator { background-color: @line; min-height: 1px; }
+
+/* ── Kenar çubuğu ─────────────────────────────────────────── */
+.sidebar {
+  background-color: @bg_2;
+  border-right: 1px solid @line;
+}
+.sidebar row:selected { background-color: alpha(#3DDC97, 0.13); color: @accent; }
+
+/* ── Başlık çubuğu / headerbar ───────────────────────────── */
+headerbar, .titlebar {
+  background-image: none;
+  background-color: @bg_2;
+  border-bottom: 1px solid @line;
+  color: @fg_1;
+  min-height: 38px;
+  border-radius: 12px 12px 0 0;
+  box-shadow: none;
+}
+headerbar:backdrop { background-color: @bg_1; color: @fg_2; }
+headerbar .title { font-weight: 600; font-size: 10.5pt; }
+
+/* ── Menü ─────────────────────────────────────────────────── */
+menu, .menu, popover, popover.background {
+  background-color: #16233B;
+  border: 1px solid @line_strong;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 12px 40px alpha(#000, 0.5);
+}
+menuitem { padding: 6px 12px; border-radius: 7px; color: @fg_2; }
+menuitem:hover { background-color: alpha(#FFFFFF, 0.08); color: @fg_1; }
+menu separator { background-color: @line; min-height: 1px; margin: 4px 8px; }
+
+/* ── Araç ipucu ───────────────────────────────────────────── */
+tooltip {
+  background-color: #1E2E4A;
+  border: 1px solid @line_strong;
+  border-radius: 8px;
+  color: @fg_1;
+  padding: 5px 10px;
+  box-shadow: 0 4px 16px alpha(#000, 0.45);
+}
+tooltip.background { background-color: transparent; }
+
+/* ── Sekmeler ─────────────────────────────────────────────── */
+notebook > header {
+  background-color: @bg_2; border-bottom: 1px solid @line;
+}
+notebook > header > tabs > tab {
+  color: @fg_2; padding: 7px 16px; border: none; border-radius: 0;
+  background: transparent;
+}
+notebook > header > tabs > tab:hover { color: @fg_1; }
+notebook > header > tabs > tab:checked {
+  color: @accent;
+  box-shadow: inset 0 -2px 0 @accent;
+}
+
+/* ── İlerleme / dönen ─────────────────────────────────────── */
+progressbar trough { background-color: alpha(#FFFFFF, 0.10); border-radius: 99px; min-height: 5px; }
+progressbar progress { background-image: linear-gradient(90deg, #3DDC97, #22C3E6, #7C5CFF); border-radius: 99px; }
+spinner { color: @accent; }
+
+/* ── Kart / çerçeve ───────────────────────────────────────── */
+frame > border, .frame {
+  border: 1px solid @line;
+  border-radius: 12px;
+}
+.card {
+  background-color: @bg_2;
+  border: 1px solid @line;
+  border-radius: 14px;
+}
+
+/* ── Bildirim kutuları ───────────────────────────────────── */
+infobar.info    { background-color: alpha(#22C3E6, 0.12); border-radius: 10px; }
+infobar.warning { background-color: alpha(#FFB547, 0.12); border-radius: 10px; }
+infobar.error   { background-color: alpha(#FF5C7A, 0.12); border-radius: 10px; }
+
+/* ── Pancart / iletişim kutusu ───────────────────────────── */
+.dialog-action-area { padding: 10px; }
+messagedialog .titlebar { background-color: @bg_2; }
+
+/* ── Dosya seçici ─────────────────────────────────────────── */
+filechooser .sidebar { background-color: @bg_2; }
+filechooser .view { background-color: @bg_1; }
+
+/* ── Uygulama ızgarası ──────────────────────────────────── */
+.app-grid button { border-radius: 14px; padding: 14px; }
+
+/* ── Seçim vurgusu ──────────────────────────────────────── */
+selection { background-color: alpha(#3DDC97, 0.30); color: @fg_1; }

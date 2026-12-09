@@ -47,7 +47,7 @@ else
   log "[1/7] Taban sistem indiriliyor (debootstrap)…"
   rm -rf "$CHROOT"
   mkdir -p "$CHROOT"
-  debootstrap --arch=amd64 --variant=minbase \
+  debootstrap --arch=amd64 --variant=minbase --no-check-gpg \
     --include=apt-transport-https,ca-certificates,locales,tzdata,sudo,systemd-sysv,ifupdown \
     "$DISTRO" "$CHROOT" "$MIRROR"
 fi
