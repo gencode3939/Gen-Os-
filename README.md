@@ -208,10 +208,11 @@ tests/           doğrulama betikleri
 - [x] Patates PC modu (zRAM + earlyoom)
 - [x] ISO üretim hattı (BIOS + UEFI)
 - [x] Calamares kurucu
-- [x] GenPkg paket yöneticisi (`dnf`-benzeri sözdizimi, dpkg tabanlı)
-- [ ] Ses kimliği entegrasyonu (startup/notify)
-- [ ] Plymount açılış animasyonu
+- [x] GenPkg paket yöneticisi
+- [x] Ses kimliği (5 ton, Web Audio + WAV)
+- [ ] Plymouth açılış animasyonu
 - [ ] ARM64 (Raspberry Pi) hedefi
+- [ ] GenOS Mağaza deposu (gerçek paket sunucusu)
 
 ---
 
