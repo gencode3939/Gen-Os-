@@ -8,7 +8,7 @@
 
 **Sürüm 1.0 "Aurora"** · Linux 6.1 LTS · Debian bookworm tabanı · x86_64
 
-[![ISO](https://img.shields.io/badge/ISO-indir-3DDC97?style=for-the-badge)](https://github.com/gencode3939/Gen-Os-/actions/workflows/build-iso.yml)
+[![ISO İndir](https://img.shields.io/badge/ISO%20İndir-977%20MB-3DDC97?style=for-the-badge)](https://github.com/gencode3939/Gen-Os-/releases/latest)
 [![Lisans](https://img.shields.io/badge/lisans-GPL--3.0-22C3E6?style=for-the-badge)](LICENSE)
 
 *Windows'un kolaylığı · macOS'un zarafeti · Linux'un özgürlüğü · Patates PC'lerin dostu*
@@ -82,8 +82,14 @@ Disk: ~3.4 GB kurulu · ISO: ~1.3 GB.
 
 ### 1. ISO indir
 
-[Actions → ISO Üretimi](https://github.com/gencode3939/Gen-Os-/actions/workflows/build-iso.yml)
-sayfasından en son `genos-iso-*` artifact'ını indir, veya Releases bölümünü kullan.
+**[Releases sayfasından](https://github.com/gencode3939/Gen-Os-/releases/latest)** ISO'yu indir:
+
+```
+genos-1.0-aurora-amd64-20261209.iso   977 MB
+genos-1.0-aurora-amd64-20261209.iso.sha256
+```
+
+SHA256: `b989552ebe148c4487394cf0db7dc3cdf424aca9ca8351ead434c50ac7883798`
 
 ### 2. USB'ye yaz
 
