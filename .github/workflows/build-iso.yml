@@ -1,0 +1,136 @@
+name: Gen OS — ISO Üretimi
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Derleme modu'
+        required: true
+        default: 'full'
+        type: choice
+        options: [full, minimal, test]
+  push:
+    tags:
+      - 'v*'
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+  GENOS_EXPORTS: /GenOS_EXPORTS
+
+jobs:
+  build-iso:
+    name: ISO Derle (Debian bookworm)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Disk alanını genişlet
+        run: |
+          echo "── Disk öncesi ──"
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                      /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" 2>/dev/null || true
+          sudo apt-get clean
+          echo "── Disk sonrası ──"
+          df -h /
+
+      - name: Derleme araçlarını kur
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            debootstrap squashfs-tools xorriso mtools dosfstools \
+            isolinux syslinux-common syslinux-utils \
+            grub-pc-bin grub-efi-amd64-bin grub2-common \
+            rsync wget curl ca-certificates zstd jq
+
+      - name: Ön kontrol
+        run: |
+          echo "── Repo yapısı ──"
+          ls -la
+          echo "── Hook'lar ──"
+          ls -la build/chroot-hooks/
+          echo "── Sözdizimi ──"
+          for f in build/chroot-hooks/*.sh build/make-iso.sh; do
+            bash -n "$f" && echo "  ✓ $f"
+          done
+          echo "── ISO aracı ──"
+          xorriso --version | head -1
+          debootstrap --version
+
+      - name: ISO derle
+        run: |
+          set -o pipefail
+          if [ "${{ github.event.inputs.mode }}" = "minimal" ]; then
+            sudo -E GENOS_MINIMAL=1 ./build/make-iso.sh 2>&1 | tee /tmp/genos-build.log
+          else
+            sudo -E ./build/make-iso.sh 2>&1 | tee /tmp/genos-build.log
+          fi
+
+      - name: ISO doğrula
+        if: success()
+        run: |
+          ISO=$(ls -1 out/*.iso | head -1)
+          echo "ISO: $ISO"
+          ls -lh "$ISO"
+          echo "── ISO içeriği ──"
+          xorriso -indev "$ISO" -ls /live/ 2>/dev/null | head -20
+          echo "── Önyükleme bilgisi ──"
+          xorriso -indev "$ISO" -report_el_torito plain 2>/dev/null | head -20
+          echo "── SHA256 ──"
+          sha256sum "$ISO"
+
+      - name: ISO'yu yükle (artifact)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: genos-iso-${{ github.run_number }}
+          path: |
+            out/*.iso
+            out/*.sha256
+          retention-days: 30
+          compression-level: 0
+
+      - name: Release'e ekle (etiketli sürümde)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/*.iso
+            out/*.sha256
+          name: Gen OS ${{ github.ref_name }}
+          body: |
+            ## Gen OS ${{ github.ref_name }} — Aurora
+
+            Linux tabanlı, hafif ve premium masaüstü işletim sistemi.
+
+            ### Öne çıkanlar
+            - **GenShell** — WebKitGTK tabanlı ultra hafif masaüstü kabuğu
+            - **Windows Köprüsü** — WINE + DXVK ile .exe uygulamaları
+            - **Patates PC modu** — 2 GB RAM'de akıcı çalışır (zRAM + earlyoom)
+            - **GenShield + GenFirewall + AppArmor** — katmanlı güvenlik
+            - **GenOS tema**, 89 özel ikon, 4 premium duvar kağıdı
+
+            ### Kurulum
+            ```bash
+            # USB'ye yaz
+            sudo dd if=genos-1.0-aurora-amd64-*.iso of=/dev/sdX bs=4M status=progress oflag=sync
+            ```
+            Canlı olarak çalışır; sabit diske kurmak için masaüstündeki
+            "Gen OS Kur" simgesine tıklayın.
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Derleme günlüğü (hata durumunda)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: genos-build-log-${{ github.run_number }}
+          path: /tmp/genos-build.log
+          retention-days: 7
