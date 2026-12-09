@@ -59,12 +59,18 @@ jobs:
           debootstrap --version
 
       - name: ISO derle
+        id: iso
         run: |
           set -o pipefail
-          if [ "${{ github.event.inputs.mode }}" = "minimal" ]; then
-            sudo -E GENOS_MINIMAL=1 ./build/make-iso.sh 2>&1 | tee /tmp/genos-build.log
-          else
-            sudo -E ./build/make-iso.sh 2>&1 | tee /tmp/genos-build.log
+          sudo -E GENOS_MINIMAL="${{ github.event.inputs.mode == 'minimal' && '1' || '0' }}" \
+            ./build/make-iso.sh > /tmp/genos-build.log 2>&1
+          BUILD_EXIT=$?
+          echo "=== DERLEME GÜNLÜĞÜ (son 120 satır) ==="
+          tail -120 /tmp/genos-build.log
+          if [ $BUILD_EXIT -ne 0 ]; then
+            echo "::error::make-iso.sh çıkış kodu $BUILD_EXIT"
+            grep -E "GenOS|hata|error|Hata|E:" /tmp/genos-build.log | tail -40 || true
+            exit $BUILD_EXIT
           fi
 
       - name: ISO doğrula
