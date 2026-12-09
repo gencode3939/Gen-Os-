@@ -1,0 +1,77 @@
+name: Gen OS — Teşhis
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    name: Uzak ortamda ön kontrol
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sistem ve araçlar
+        run: |
+          echo "=== OS ==="; cat /etc/os-release | head -3
+          echo "=== Disk ==="; df -h / | tail -1
+          echo "=== RAM ==="; free -h | head -2
+          echo "=== Araçlar ==="
+          for t in debootstrap mksquashfs xorriso rsync grub-mkstandalone mformat; do
+            printf "%-20s %s\n" "$t" "$(command -v $t || echo YOK)"
+          done
+
+      - name: Depo ve hook yapısını doğrula
+        run: |
+          echo "=== Repo kökü ==="; ls -la
+          echo "=== build/ ==="; ls -la build/
+          echo "=== Hook'lar ==="; ls -1 build/chroot-hooks/
+          echo "=== Tüm hook sözdizimi ==="
+          fail=0
+          for f in build/chroot-hooks/*.sh build/make-iso.sh build/chroot-common.sh; do
+            if bash -n "$f" 2>/tmp/err; then echo "  ✓ $f"; else echo "  ✗ $f"; cat /tmp/err; fail=1; fi
+          done
+          exit $fail
+
+      - name: Araçları kur
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            debootstrap squashfs-tools xorriso mtools dosfstools \
+            isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin grub2-common \
+            rsync wget curl ca-certificates zstd
+          echo "=== Kurulum sonrası ==="
+          for t in debootstrap mksquashfs xorriso mformat mcopy grub-mkstandalone; do
+            printf "%-20s %s\n" "$t" "$(command -v $t || echo YOK)"
+          done
+          echo "=== isolinux dosyaları ==="
+          ls -la /usr/lib/ISOLINUX/ 2>&1 | head
+          ls -la /usr/lib/syslinux/modules/bios/ 2>&1 | head -5
+
+      - name: debootstrap denemesi (kuru çalışma)
+        run: |
+          set -x
+          sudo mkdir -p /tmp/dt-test
+          sudo debootstrap --arch=amd64 --variant=minbase --no-check-gpg \
+            --include=apt,ca-certificates bookworm /tmp/dt-test \
+            http://debian.osuosl.org/debian/ 2>&1 | tail -25 || echo "DEBOOTSTRAP_EXIT=$?"
+          echo "=== Sonuç ==="
+          ls /tmp/dt-test 2>/dev/null | head -10
+          sudo du -sh /tmp/dt-test 2>/dev/null
+
+      - name: make-iso ön aşama (hook'suz, debootstrap'suz)
+        run: |
+          echo "=== chroot-common.sh kaynak testi ==="
+          export GENOS_EXPORTS=/tmp/GE
+          sudo mkdir -p /tmp/GE/repo
+          sudo cp -a . /tmp/GE/repo/ 2>/dev/null || true
+          sudo cp build/chroot-common.sh /tmp/GE/
+          echo "GENOS_EXPORTS=$GENOS_EXPORTS"
+          sudo bash -c 'source /tmp/GE/chroot-common.sh; log "chroot-common çalışıyor"; echo OK'
+
+      - name: Depo mirror erişimi
+        run: |
+          for m in http://debian.osuosl.org/debian/ http://deb.debian.org/debian/ https://deb.debian.org/debian/; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "${m}dists/bookworm/Release" || echo "TIMEOUT")
+            echo "$m → $code"
+          done
