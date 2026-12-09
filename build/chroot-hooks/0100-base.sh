@@ -49,7 +49,6 @@ Acquire::Languages "none";
 Acquire::GzipIndexes "true";
 Acquire::CompressionTypes::Order:: "gz";
 APTCONF
-EOF
 
 # ── dil / yerel ayarlar ─────────────────────────────────────────────
 in_chroot "sed -i 's/^# *\(en_US.UTF-8\)/\1/; s/^# *\(tr_TR.UTF-8\)/\1/' /etc/locale.gen || true"
