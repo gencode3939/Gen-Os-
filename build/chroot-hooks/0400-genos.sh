@@ -31,6 +31,11 @@ apt_install python3 python3-gi python3-gi-cairo python3-pil \
             gir1.2-webkit2-4.1 gir1.2-glib-2.0 gir1.2-pango-1.0 \
             python3-pam python3-psutil
 
+# ── Kurulum aracı (Calamares) ─────────────────────────────────────
+apt_install calamares calamares-settings-debian 2>/dev/null || \
+  apt_install calamares 2>/dev/null || \
+  warn "Calamares atlandı — canlı sistem yine çalışır, kurulum için alternatif kullanılacak"
+
 # ── Temel araçlar ──────────────────────────────────────────────────
 apt_install pipewire pipewire-pulse wireplumber pulseaudio-utils \
             network-manager network-manager-gnome bluetooth bluez \
@@ -143,6 +148,41 @@ cat > "$CH/etc/fonts/conf.d/60-genos.conf" <<'FONTC'
   </match>
 </fontconfig>
 FONTC
+
+# ── Calamares: Gen OS kurulum yapılandırması ─────────────────────
+if [ -d /usr/lib/calamares ] || [ -d /usr/share/calamares ]; then
+  mkdir -p "$CH/etc/calamares/branding/genos" "$CH/etc/calamares/modules"
+  cp -a "$REPO/installer/calamares/branding/." "$CH/etc/calamares/branding/genos/" 2>/dev/null || true
+  cp -f "$REPO/installer/calamares/settings.conf" "$CH/etc/calamares/" 2>/dev/null || true
+  cp -f "$REPO/installer/calamares/modules/"*.conf "$CH/etc/calamares/modules/" 2>/dev/null || true
+  # kurulum sonrası betik
+  cp -f "$REPO/installer/calamares/genos-postinstall" "$CH/usr/lib/genos/calamares-postinstall" 2>/dev/null || true
+  chmod +x "$CH/usr/lib/genos/calamares-postinstall" 2>/dev/null || true
+fi
+
+# ── "Gen OS Kur" masaüstü simgesi (yalnızca canlı ortamda görünür) ──
+cat > "$CH/usr/share/applications/genos-install.desktop" <<'INST'
+[Desktop Entry]
+Type=Application
+Name=Gen OS Kur
+Name[en]=Install Gen OS
+Comment=Gen OS'u bu bilgisayara kur
+Exec=pkexec calamares -d
+Icon=genos-logo
+Terminal=false
+Categories=System;
+Keywords=kurulum;install;calamares;setup;
+StartupNotify=true
+INST
+chmod 644 "$CH/usr/share/applications/genos-install.desktop"
+
+# Masaüstü kopyası
+mkdir -p "$CH/etc/skel/Desktop" "$CH/home/gen/Desktop"
+cp "$CH/usr/share/applications/genos-install.desktop" "$CH/etc/skel/Desktop/genos-kur.desktop"
+cp "$CH/usr/share/applications/genos-install.desktop" "$CH/home/gen/Desktop/genos-kur.desktop" 2>/dev/null || true
+chmod 755 "$CH/etc/skel/Desktop/genos-kur.desktop" "$CH/home/gen/Desktop/genos-kur.desktop" 2>/dev/null || true
+# GenShell masaüstü simgesi olarak tanınsın
+in_chroot "gio set $CH/home/gen/Desktop/genos-kur.desktop metadata::trusted true 2>/dev/null || true" || true
 
 in_chroot "fc-cache -f 2>/dev/null || true; update-desktop-database -q 2>/dev/null || true; gtk-update-icon-cache -q /usr/share/icons/genos 2>/dev/null || true" || true
 

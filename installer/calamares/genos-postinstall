@@ -1,0 +1,47 @@
+#!/bin/bash
+# ═══════════════════════════════════════════════════════════════════
+# Gen OS — Calamares kurulum sonrası (chroot içinde çalışır)
+# Kurulan sisteme canlı ortama özel dosyaları temizler, kalıcı
+# yapılandırmayı yazar.
+# ═══════════════════════════════════════════════════════════════════
+set -euo pipefail
+
+echo "[GenOS] Kurulum sonrası yapılandırma başladı"
+
+# ── Canlı ortam kalıntılarını temizle ─────────────────────────────
+rm -f /etc/sudoers.d/90-genos-live 2>/dev/null || true
+rm -f /etc/hostname
+echo "genos-pc" > /etc/hostname
+: > /etc/machine-id
+
+# ── Canlı oturumun otomatik girişini kaldır ──────────────────────
+if [ -f /etc/lightdm/lightdm.conf ]; then
+  sed -i 's/^autologin-user=.*/autologin-user=/' /etc/lightdm/lightdm.conf
+  sed -i 's/^autologin-user-timeout=.*/autologin-user-timeout=0/' /etc/lightdm/lightdm.conf
+fi
+
+# ── "Gen OS Kur" simgesini kaldır (artık kurulu) ─────────────────
+rm -f /usr/share/applications/genos-install.desktop
+rm -f /home/*/Desktop/genos-kur.desktop
+rm -f /etc/skel/Desktop/genos-kur.desktop
+
+# ── İlk açılış hazırlığı ────────────────────────────────────────
+rm -f /var/lib/genos/.firstboot-done
+systemctl enable genos-firstboot.service 2>/dev/null || true
+
+# ── GRUB'u güncelle ────────────────────────────────────────────
+if command -v update-grub >/dev/null 2>&1; then
+  update-grub
+fi
+
+# ── initramfs ──────────────────────────────────────────────────
+update-initramfs -u -k all 2>/dev/null || true
+
+# ── Servisleri etkinleştir ─────────────────────────────────────
+systemctl enable genos-firewall.service 2>/dev/null || true
+systemctl enable zramswap.service 2>/dev/null || true
+systemctl enable earlyoom.service 2>/dev/null || true
+systemctl enable lightdm.service 2>/dev/null || true
+systemctl set-default graphical.target 2>/dev/null || true
+
+echo "[GenOS] Kurulum sonrası yapılandırma tamamlandı"
