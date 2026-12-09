@@ -4,7 +4,14 @@
 # Hedef: RAM'de çalışan sistem, paket önbelleği temiz, boyut minimal
 # ═══════════════════════════════════════════════════════════════════
 set -euo pipefail
+
 source "$GENOS_EXPORTS/chroot-common.sh"
+CH="$GENOS_EXPORTS/chroot"
+# ── Gerekli dizinler (paket bağımsız, idempotent) ─────────────────
+for d in \
+  etc/apt/apt.conf.d \
+  etc/default \
+; do mkdir -p "$CH/$d" 2>/dev/null || mkdir -p "/GenOS_EXPORTS/chroot/$d"; done
 
 log "Taban sistem kimliği yapılandırılıyor…"
 

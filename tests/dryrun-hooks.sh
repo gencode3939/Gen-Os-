@@ -3,17 +3,14 @@ set -uo pipefail
 export GENOS_EXPORTS=/tmp/genos-dry
 rm -rf $GENOS_EXPORTS
 # Gerçekçi minimal bir chroot iskeleti oluştur
-for d in etc/apt/apt.conf.d etc/default etc/modprobe.d etc/sysctl.d etc/udev/rules.d \
-         etc/initramfs-tools/conf.d etc/xdg/openbox etc/lightdm etc/gtk-3.0 etc/fonts/conf.d \
-         etc/nftables etc/systemd/system etc/systemd/system.conf.d etc/systemd/journald.conf.d \
-         etc/sudoers.d etc/security etc/ssh/sshd_config.d etc/dpkg/dpkg.cfg.d \
-         etc/xdg/lightdm usr/share/applications usr/share/icons usr/share/themes \
-         usr/share/backgrounds/genos usr/share/fonts/truetype/genos usr/local/bin \
-         usr/lib/genos usr/share/xsessions usr/share/mime/packages usr/share/genos/packages \
-         opt/genos/windows-bridge var/lib/genos home/gen root/.config \
-         boot lib/firmware usr/share/genos/shell proc sys dev; do
+# Yalnızca debootstrap'ın ürettiği GERÇEK temel dizinler
+for d in etc etc/apt etc/default usr usr/bin usr/sbin usr/local usr/lib usr/share \
+         usr/share/doc var var/lib var/log tmp home root boot lib lib/firmware \
+         proc sys dev run; do
   mkdir -p "$GENOS_EXPORTS/chroot/$d"
 done
+# NOT: etc/systemd, usr/local/bin, usr/share/applications vb. YOK —
+# hook'lar bunları kendi mkdir'leriyle oluşturmak zorunda.
 # os-release, meminfo gibi şablon dosyalar
 echo 'PRETTY_NAME="Gen OS"' > "$GENOS_EXPORTS/chroot/etc/os-release"
 echo 'gen' > "$GENOS_EXPORTS/chroot/etc/hostname"

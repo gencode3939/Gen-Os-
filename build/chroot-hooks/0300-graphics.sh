@@ -4,7 +4,17 @@
 # X11 + Openbox + Picom (opsiyonel). GPU'suz donanımda CPU ile çalışır.
 # ═══════════════════════════════════════════════════════════════════
 set -euo pipefail
+
 source "$GENOS_EXPORTS/chroot-common.sh"
+CH="$GENOS_EXPORTS/chroot"
+# ── Gerekli dizinler (paket bağımsız, idempotent) ─────────────────
+for d in \
+  etc/xdg/openbox \
+  etc/xdg/picom \
+  etc/lightdm \
+  usr/share/xsessions \
+  etc/xdg \
+; do mkdir -p "$CH/$d" 2>/dev/null || mkdir -p "/GenOS_EXPORTS/chroot/$d"; done
 
 log "Grafik yığını kuruluyor…"
 

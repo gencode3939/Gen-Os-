@@ -5,8 +5,18 @@
 # Hedef: 2 GB RAM'de akıcı masaüstü.
 # ═══════════════════════════════════════════════════════════════════
 set -euo pipefail
+
 source "$GENOS_EXPORTS/chroot-common.sh"
 CH="$GENOS_EXPORTS/chroot"
+# ── Gerekli dizinler (paket bağımsız, idempotent) ─────────────────
+for d in \
+  etc/default \
+  etc/systemd/system \
+  etc/systemd/system.conf.d \
+  etc/systemd/journald.conf.d \
+  usr/lib/genos \
+  etc/initramfs-tools/conf.d \
+; do mkdir -p "$CH/$d" 2>/dev/null || mkdir -p "/GenOS_EXPORTS/chroot/$d"; done
 
 log "Performans katmanı kuruluyor…"
 

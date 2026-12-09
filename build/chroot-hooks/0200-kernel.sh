@@ -5,7 +5,16 @@
 # ekler. Görsel efektler ve sürücüler için minimal modül seti.
 # ═══════════════════════════════════════════════════════════════════
 set -euo pipefail
+
 source "$GENOS_EXPORTS/chroot-common.sh"
+CH="$GENOS_EXPORTS/chroot"
+# ── Gerekli dizinler (paket bağımsız, idempotent) ─────────────────
+for d in \
+  etc/modprobe.d \
+  etc/sysctl.d \
+  etc/udev/rules.d \
+  etc/initramfs-tools/conf.d \
+; do mkdir -p "$CH/$d" 2>/dev/null || mkdir -p "/GenOS_EXPORTS/chroot/$d"; done
 
 log "Çekirdek ve firmware kuruluyor…"
 

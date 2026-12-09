@@ -4,8 +4,23 @@
 # gen kullanıcısı (canlı) + oturum başlatıcı + hoş geldin
 # ═══════════════════════════════════════════════════════════════════
 set -euo pipefail
+
 source "$GENOS_EXPORTS/chroot-common.sh"
 CH="$GENOS_EXPORTS/chroot"
+# ── Gerekli dizinler (paket bağımsız, idempotent) ─────────────────
+for d in \
+  usr/local/bin \
+  etc/xdg \
+  etc/systemd/system \
+  usr/lib/genos \
+  var/lib/genos \
+  etc/skel/.config/genos \
+  etc/skel/.config/openbox \
+  etc/skel/.config/gtk-3.0 \
+  etc/skel/Desktop \
+  home \
+  etc/lightdm \
+; do mkdir -p "$CH/$d" 2>/dev/null || mkdir -p "/GenOS_EXPORTS/chroot/$d"; done
 REPO="$GENOS_EXPORTS/repo"
 
 log "Kullanıcı ve oturum yapılandırılıyor…"

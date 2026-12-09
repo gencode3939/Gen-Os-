@@ -9,8 +9,19 @@
 # Ek Paketi" mağazadan tek tıkla kurulabilir (apt genos-wine32).
 # ═══════════════════════════════════════════════════════════════════
 set -euo pipefail
+
 source "$GENOS_EXPORTS/chroot-common.sh"
 CH="$GENOS_EXPORTS/chroot"
+# ── Gerekli dizinler (paket bağımsız, idempotent) ─────────────────
+for d in \
+  opt/genos/windows-bridge \
+  usr/lib/genos \
+  usr/local/bin \
+  usr/share/applications \
+  usr/share/mime/packages \
+  etc/skel/.local/share/genos \
+  usr/share/genos/packages \
+; do mkdir -p "$CH/$d" 2>/dev/null || mkdir -p "/GenOS_EXPORTS/chroot/$d"; done
 REPO="$GENOS_EXPORTS/repo"
 
 log "Windows Köprüsü kuruluyor…"

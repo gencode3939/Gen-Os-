@@ -4,10 +4,25 @@
 # GenShell, uygulamalar, tema, ikonlar, oturum yöneticisi.
 # ═══════════════════════════════════════════════════════════════════
 set -euo pipefail
+
 source "$GENOS_EXPORTS/chroot-common.sh"
 
 REPO="$GENOS_EXPORTS/repo"
 CH="$GENOS_EXPORTS/chroot"
+# ── Gerekli dizinler (paket bağımsız, idempotent) ─────────────────
+for d in \
+  usr/share/applications \
+  usr/share/icons \
+  usr/share/themes \
+  usr/share/backgrounds/genos \
+  usr/share/fonts/truetype/genos \
+  usr/share/genos/shell \
+  usr/local/bin \
+  etc/gtk-3.0 \
+  etc/fonts/conf.d \
+  etc/skel \
+  usr/share/icons/hicolor/scalable/apps \
+; do mkdir -p "$CH/$d" 2>/dev/null || mkdir -p "/GenOS_EXPORTS/chroot/$d"; done
 log "Gen OS yazılım katmanı kuruluyor…"
 
 # ── Python + GTK + WebKit (GenShell çalışma zamanı) ────────────────
