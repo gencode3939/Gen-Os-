@@ -26,7 +26,11 @@ REPO="$GENOS_EXPORTS/repo"
 log "Kullanıcı ve oturum yapılandırılıyor…"
 
 # ── gen kullanıcısı (canlı oturumda otomatik giriş) ───────────────
-in_chroot "id gen &>/dev/null || useradd -m -s /bin/bash -G sudo,audio,video,plugdev,netdev,bluetooth,scanner gen"
+# Gruplar kurulu paketlere göre değişebilir; var olanları seç
+in_chroot "for g in audio video plugdev netdev bluetooth scanner lp lpadmin; do getent group \$g >/dev/null || groupadd -r \$g 2>/dev/null || true; done"
+in_chroot "id gen &>/dev/null || useradd -m -s /bin/bash gen"
+in_chroot "usermod -aG sudo,audio,video,plugdev,netdev gen 2>/dev/null || true"
+in_chroot "for g in bluetooth scanner lp lpadmin; do getent group \$g >/dev/null && usermod -aG \$g gen 2>/dev/null || true; done"
 in_chroot "echo 'gen:genos' | chpasswd"
 # İlk açılışta parola değişimini zorunlu kılma (canlı oturum rahat olsun)
 in_chroot "passwd -u gen 2>/dev/null || true"
