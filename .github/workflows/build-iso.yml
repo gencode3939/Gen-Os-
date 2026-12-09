@@ -29,24 +29,18 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Disk alanını genişlet
+      - name: Ortam bilgisi
         run: |
           df -h / | tail -1
-          # Yalnızca büyük, gerçekten gereksiz dizinleri temizle (hızlı yol)
-          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost; do
-            if [ -d "$d" ]; then
-              echo "temizleniyor: $d ($(du -sh "$d" 2>/dev/null | cut -f1))"
-              sudo rm -rf "$d"
-            fi
-          done
-          df -h / | tail -1
+          nproc
+          free -h | head -2
 
       - name: Derleme araçlarını kur
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends \
             debootstrap squashfs-tools xorriso mtools dosfstools \
-            isolinux syslinux-common syslinux-utils \
+            isolinux syslinux-common \
             grub-pc-bin grub-efi-amd64-bin grub2-common \
             rsync wget curl ca-certificates zstd jq
 
