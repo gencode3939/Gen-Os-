@@ -1,0 +1,64 @@
+name: Gen OS — Yayınla (GitHub Release)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Sürüm etiketi (örn. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gen OS ISO derle
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            debootstrap squashfs-tools xorriso mtools dosfstools \
+            isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin \
+            grub2-common rsync wget curl ca-certificates zstd
+          sudo -E ./build/make-iso.sh 2>&1 | tail -40
+      - name: Sürümü yayınla
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: "Gen OS ${{ inputs.tag }} — Aurora"
+          body: |
+            ## Gen OS ${{ inputs.tag }} "Aurora"
+
+            Linux tabanlı, Windows uyumlu, premium masaüstü işletim sistemi.
+
+            ### Bu sürümde
+            - **GenShell** — WebKitGTK tabanlı, ~85 MB boşta bellek kullanan kabuk
+            - **Windows Köprüsü** — WINE 8 + DXVK 2.4 + VKD3D; .exe çift tıkla
+            - **Patates PC modu** — zRAM + earlyoom; 2 GB RAM'de akıcı
+            - **GenShield + GenFirewall + AppArmor** — katmanlı güvenlik
+            - **89 özel ikon**, 4 adet 4K duvar kağıdı, GenOS GTK teması
+            - **GenPkg** — kullanıcı dostu paket yöneticisi
+            - **Calamares** — 4 adımlı kurulum
+
+            ### İndirme
+            `genos-1.0-aurora-amd64-*.iso` (~977 MB)
+
+            ### Kurulum
+            ```bash
+            # USB'ye yaz
+            sudo dd if=genos-1.0-aurora-amd64-*.iso of=/dev/sdX bs=4M status=progress oflag=sync
+            ```
+            Windows'ta Rufus veya balenaEtcher kullanın.
+
+            Canlı çalışır; kurmak için masaüstündeki **Gen OS Kur** simgesine tıklayın.
+          files: |
+            out/*.iso
+            out/*.sha256
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
