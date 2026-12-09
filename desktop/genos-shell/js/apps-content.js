@@ -932,10 +932,10 @@ GenWindows._browser = function (body) {
 
   const startPage = () => {
     const links = [
-      ['Gen OS Belgeleri', 'https://genos.dev/docs', 'g-globe-symbolic'],
-      ['Gen Mağaza', 'genos://magaza', 'g-store-symbolic'],
-      ['Windows Köprüsü Yardım', 'genos://wine', 'g-windows-symbolic'],
-      ['Sistem Bilgisi', 'genos://hakkinda', 'g-info-symbolic'],
+      ['Gen OS Belgeleri', 'https://genos.dev/docs', 'browser.svg'],
+      ['Gen Mağaza', 'genos://magaza', 'store.svg'],
+      ['Windows Köprüsü Yardım', 'genos://wine', 'wine.svg'],
+      ['Sistem Bilgisi', 'genos://hakkinda', 'monitor.svg'],
     ];
     view.innerHTML = `<div class="browser-start">
       <div class="browser-hero">
