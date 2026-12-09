@@ -31,13 +31,15 @@ jobs:
 
       - name: Disk alanını genişlet
         run: |
-          echo "── Disk öncesi ──"
-          df -h /
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
-                      /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" 2>/dev/null || true
-          sudo apt-get clean
-          echo "── Disk sonrası ──"
-          df -h /
+          df -h / | tail -1
+          # Yalnızca büyük, gerçekten gereksiz dizinleri temizle (hızlı yol)
+          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost; do
+            if [ -d "$d" ]; then
+              echo "temizleniyor: $d ($(du -sh "$d" 2>/dev/null | cut -f1))"
+              sudo rm -rf "$d"
+            fi
+          done
+          df -h / | tail -1
 
       - name: Derleme araçlarını kur
         run: |
