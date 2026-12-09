@@ -1,20 +1,34 @@
 name: Ayna hız testi
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-22.04
     steps:
+      - uses: actions/checkout@v4
       - name: Debian ayna hızları
         run: |
-          for m in \
-            "http://debian.osuosl.org/debian/" \
-            "http://deb.debian.org/debian/" \
-            "https://deb.debian.org/debian/" \
-            "http://ftp.us.debian.org/debian/" \
-            "http://mirror.steadfastnet.com/debian/" \
-            "http://mirrors.edge.kernel.org/debian/" \
-            "https://mirrors.kernel.org/debian/"; do
-            T=$(curl -s -o /dev/null -w "%{time_total}" --max-time 20 "${m}dists/bookworm/main/binary-amd64/Packages.gz" 2>/dev/null || echo "TIMEOUT")
-            C=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "${m}dists/bookworm/Release" 2>/dev/null || echo "ERR")
-            printf "%-50s code=%s time=%ss\n" "$m" "$C" "$T"
-          done
+          git config user.name "GenOS Builder"
+          git config user.email "builder@genos.dev"
+          {
+            echo "# Debian ayna hızları — $(date -u)"
+            echo ""
+            echo "| Ayna | Kod | Süre |"
+            echo "|---|---|---|"
+            for m in \
+              "http://debian.osuosl.org/debian/" \
+              "http://deb.debian.org/debian/" \
+              "https://deb.debian.org/debian/" \
+              "http://ftp.us.debian.org/debian/" \
+              "http://mirror.steadfastnet.com/debian/" \
+              "http://mirrors.edge.kernel.org/debian/"; do
+              T=$(curl -s -o /dev/null -w "%{time_total}" --max-time 25 "${m}dists/bookworm/main/binary-amd64/Packages.gz" 2>/dev/null || echo "TIMEOUT")
+              C=$(curl -s -o /dev/null -w "%{http_code}" --max-time 25 "${m}dists/bookworm/Release" 2>/dev/null || echo "ERR")
+              echo "| $m | $C | ${T}s |"
+            done
+          } > .genos-logs/mirrors.md
+          cat .genos-logs/mirrors.md
+          git add .genos-logs/mirrors.md
+          git commit -m "log: ayna hızları" || true
+          git push origin HEAD:main || true
