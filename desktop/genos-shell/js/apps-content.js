@@ -853,3 +853,266 @@ GenWindows._assistant = function (body) {
     input.value = c.textContent; send();
   }));
 };
+
+/* ─── GÖRÜNTÜLEYİCİ ──────────────────────────────────────── */
+GenWindows._viewer = function (body) {
+  const images = [
+    { name: 'genos-aurora.jpg', label: 'Aurora', src: '../../assets/wallpapers/genos-aurora-1080p.jpg' },
+    { name: 'genos-dawn.jpg', label: 'Dawn', src: '../../assets/wallpapers/genos-dawn-1080p.jpg' },
+    { name: 'genos-mesh.jpg', label: 'Mesh', src: '../../assets/wallpapers/genos-mesh-1080p.jpg' },
+    { name: 'genos-mono.jpg', label: 'Mono', src: '../../assets/wallpapers/genos-mono-1080p.jpg' },
+  ];
+  let idx = 0, zoom = 1;
+
+  body.innerHTML = `<div class="viewer">
+    <div class="viewer-stage" id="viewer-stage"></div>
+    <div class="viewer-bar">
+      <div class="viewer-info" id="viewer-info"></div>
+      <div class="viewer-tools">
+        <button class="viewer-btn" data-act="prev" aria-label="Önceki">‹</button>
+        <button class="viewer-btn" data-act="zoomout" aria-label="Uzaklaştır">−</button>
+        <span class="viewer-zoom" id="viewer-zoom">100%</span>
+        <button class="viewer-btn" data-act="zoomin" aria-label="Yakınlaştır">+</button>
+        <button class="viewer-btn" data-act="next" aria-label="Sonraki">›</button>
+        <button class="viewer-btn viewer-wall" data-act="wall" title="Duvar kağıdı yap">🖼</button>
+      </div>
+    </div>
+  </div>`;
+
+  const stage = body.querySelector('#viewer-stage');
+  const info = body.querySelector('#viewer-info');
+  const zoomEl = body.querySelector('#viewer-zoom');
+
+  const render = () => {
+    const im = images[idx];
+    stage.innerHTML = `<img src="${im.src}" alt="${im.label}" style="transform:scale(${zoom})" draggable="false">`;
+    info.innerHTML = `<b>${im.label}</b><span>${im.name} · 1920×1080</span>`;
+    zoomEl.textContent = Math.round(zoom * 100) + '%';
+  };
+
+  body.querySelectorAll('.viewer-btn').forEach(b => b.addEventListener('click', () => {
+    const a = b.dataset.act;
+    if (a === 'next') idx = (idx + 1) % images.length;
+    else if (a === 'prev') idx = (idx - 1 + images.length) % images.length;
+    else if (a === 'zoomin') zoom = Math.min(3, zoom + 0.25);
+    else if (a === 'zoomout') zoom = Math.max(0.5, zoom - 0.25);
+    else if (a === 'wall') {
+      GS.wallpaper.apply(images[idx].name);
+      GS.toast(`Duvar kağıdı: ${images[idx].label}`, 'ok');
+    }
+    render();
+  }));
+
+  stage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    zoom = GS.clamp(zoom + (e.deltaY < 0 ? 0.12 : -0.12), 0.5, 3);
+    render();
+  }, { passive: false });
+
+  render();
+};
+
+/* ─── GEN WEB (tarayıcı kabuğu) ──────────────────────────── */
+GenWindows._browser = function (body) {
+  body.innerHTML = `<div class="browser">
+    <div class="browser-bar">
+      <button class="browser-btn" data-act="back" aria-label="Geri">‹</button>
+      <button class="browser-btn" data-act="fwd" aria-label="İleri">›</button>
+      <button class="browser-btn" data-act="reload" aria-label="Yenile">⟳</button>
+      <input class="browser-url" id="b-url" type="text" value="genos://baslangic" spellcheck="false" aria-label="Adres">
+      <button class="browser-btn browser-go" data-act="go" aria-label="Git">→</button>
+    </div>
+    <div class="browser-view scroll-y" id="b-view"></div>
+  </div>`;
+
+  const view = body.querySelector('#b-view');
+  const url = body.querySelector('#b-url');
+  const history = [];
+  let pos = -1;
+
+  const startPage = () => {
+    const links = [
+      ['Gen OS Belgeleri', 'https://genos.dev/docs', 'g-globe-symbolic'],
+      ['Gen Mağaza', 'genos://magaza', 'g-store-symbolic'],
+      ['Windows Köprüsü Yardım', 'genos://wine', 'g-windows-symbolic'],
+      ['Sistem Bilgisi', 'genos://hakkinda', 'g-info-symbolic'],
+    ];
+    view.innerHTML = `<div class="browser-start">
+      <div class="browser-hero">
+        <img src="assets/logo/genos-logo.svg" alt="">
+        <h2>Gen Web</h2>
+        <p>Hafif, hızlı ve Gen OS ile bütünleşik tarayıcı.</p>
+      </div>
+      <div class="browser-start-search">
+        <input id="b-start-search" type="text" placeholder="Ara veya adres yaz…" autocomplete="off">
+      </div>
+      <div class="browser-links">
+        ${links.map(([n, u, i]) => `<button class="browser-link" data-url="${u}">
+          <img src="icons/${i}.svg" alt=""><b>${n}</b><span>${u}</span></button>`).join('')}
+      </div>
+      <div class="browser-note">
+        <b>Not:</b> Gen Web, yerel sayfaları ve web içeriğini görüntüler.
+        Harici siteler için sistemde bir tarayıcı motoru (WebKitGTK) kullanılır.
+      </div>
+    </div>`;
+    view.querySelectorAll('.browser-link').forEach(b => b.addEventListener('click', () => navigate(b.dataset.url)));
+    view.querySelector('#b-start-search').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const v = e.target.value.trim();
+        if (!v) return;
+        navigate(/^(https?:\/\/|genos:)/.test(v) ? v : `https://${v}`);
+      }
+    });
+  };
+
+  const navigate = (target) => {
+    url.value = target;
+    history.push(target); pos = history.length - 1;
+    if (target === 'genos://baslangic') { startPage(); return; }
+    if (target === 'genos://magaza') { GS.apps.launch('app-center'); return; }
+    if (target === 'genos://wine') { GS.apps.launch('wine'); return; }
+    if (target === 'genos://hakkinda') {
+      view.innerHTML = `<div class="browser-page">
+        <h1>Gen OS 1.0 "Aurora"</h1>
+        <p>Linux 6.6-genos · GenShell 1.0 · Openbox 3.6</p>
+        <table><tr><td>Mimari</td><td>x86_64</td></tr>
+        <tr><td>Paket yöneticisi</td><td>genpkg (dpkg)</td></tr>
+        <tr><td>Windows Köprüsü</td><td>WINE 8 + DXVK</td></tr>
+        <tr><td>Bellek</td><td>${Math.round(GS.stats.data.mem)}% kullanımda</td></tr></table>
+        <button class="browser-back-home">Başlangıca dön</button></div>`;
+      view.querySelector('.browser-back-home').addEventListener('click', () => navigate('genos://baslangic'));
+      return;
+    }
+    // Harici: bilgilendir (gerçek tarayıcı yönlendirmesi)
+    view.innerHTML = `<div class="browser-page">
+      <h1>Harici adres</h1>
+      <p style="font-family:var(--font-mono);color:var(--accent)">${target}</p>
+      <p>Bu adres için Gen Web, sistemdeki WebKit motorunu kullanır.
+      Gerçek Gen OS kurulumunda sayfa burada açılır.</p>
+      <button class="browser-back-home">← Başlangıca dön</button></div>`;
+    view.querySelector('.browser-back-home').addEventListener('click', () => navigate('genos://baslangic'));
+  };
+
+  body.querySelectorAll('.browser-btn').forEach(b => b.addEventListener('click', () => {
+    const a = b.dataset.act;
+    if (a === 'go') navigate(url.value.trim() || 'genos://baslangic');
+    else if (a === 'back' && pos > 0) { pos--; url.value = history[pos]; navigate(history[pos]); }
+    else if (a === 'fwd' && pos < history.length - 1) { pos++; url.value = history[pos]; navigate(history[pos]); }
+    else if (a === 'reload') navigate(url.value);
+  }));
+  url.addEventListener('keydown', (e) => { if (e.key === 'Enter') navigate(url.value.trim()); });
+
+  startPage();
+};
+
+/* ─── VIDEO OYNATICI ─────────────────────────────────────── */
+GenWindows._video = function (body) {
+  body.innerHTML = `<div class="player">
+    <div class="player-stage">
+      <div class="player-art">
+        <div class="player-visual"></div>
+        <div class="player-title-big">Gen OS<br><span>Tanıtım Filmı</span></div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <div class="player-progress"><span id="pl-progress"></span></div>
+      <div class="player-row">
+        <button class="player-btn" id="pl-toggle">▶</button>
+        <span class="player-time" id="pl-time">0:00 / 2:40</span>
+        <div class="player-spacer"></div>
+        <span class="player-vol">🔊</span>
+        <button class="player-btn player-btn-sm">⛶</button>
+      </div>
+    </div>
+  </div>`;
+
+  let playing = false, t = 0;
+  const total = 160; // 2:40
+  const prog = body.querySelector('#pl-progress');
+  const time = body.querySelector('#pl-time');
+  const toggle = body.querySelector('#pl-toggle');
+  const visual = body.querySelector('.player-visual');
+
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+  let iv = null;
+  const tick = () => {
+    if (!document.body.contains(body)) { clearInterval(iv); return; }
+    if (playing) {
+      t = Math.min(total, t + 0.25);
+      prog.style.width = (t / total * 100) + '%';
+      time.textContent = `${fmt(t)} / ${fmt(total)}`;
+      visual.style.animationPlayState = 'running';
+      if (t >= total) { playing = false; toggle.textContent = '▶'; clearInterval(iv); }
+    }
+  };
+  iv = setInterval(tick, 250);
+
+  toggle.addEventListener('click', () => {
+    playing = !playing;
+    toggle.textContent = playing ? '❚❚' : '▶';
+    visual.style.animationPlayState = playing ? 'running' : 'paused';
+  });
+};
+
+/* ─── MÜZİK ÇALAR ────────────────────────────────────────── */
+GenWindows._music = function (body) {
+  const tracks = [
+    { title: 'Aurora', artist: 'Gen OS Sounds', dur: 214 },
+    { title: 'Kuzey Işıkları', artist: 'Gen OS Sounds', dur: 187 },
+    { title: 'Sessiz Lüks', artist: 'Gen OS Sounds', dur: 246 },
+    { title: 'Patates PC', artist: 'Gen OS Sounds', dur: 132 },
+  ];
+  let cur = 0, playing = false, t = 0;
+
+  body.innerHTML = `<div class="music">
+    <div class="music-head">
+      <div class="music-art"><img src="icons/music.svg" alt=""></div>
+      <div class="music-meta">
+        <div class="music-title" id="m-title"></div>
+        <div class="music-artist" id="m-artist"></div>
+      </div>
+    </div>
+    <div class="music-progress"><span id="m-progress"></span></div>
+    <div class="music-controls">
+      <button class="music-btn" id="m-prev">⏮</button>
+      <button class="music-btn music-play" id="m-play">▶</button>
+      <button class="music-btn" id="m-next">⏭</button>
+    </div>
+    <div class="music-list" id="m-list"></div>
+  </div>`;
+
+  const list = body.querySelector('#m-list');
+  const render = () => {
+    body.querySelector('#m-title').textContent = tracks[cur].title;
+    body.querySelector('#m-artist').textContent = tracks[cur].artist;
+    list.innerHTML = tracks.map((tr, i) => `
+      <button class="music-row ${i === cur ? 'on' : ''}" data-i="${i}">
+        <span class="music-row-num">${i === cur && playing ? '♪' : i + 1}</span>
+        <span class="music-row-title">${tr.title}</span>
+        <span class="music-row-artist">${tr.artist}</span>
+        <span class="music-row-dur">${Math.floor(tr.dur / 60)}:${String(tr.dur % 60).padStart(2, '0')}</span>
+      </button>`).join('');
+    list.querySelectorAll('.music-row').forEach(b => b.addEventListener('click', () => {
+      cur = +b.dataset.i; t = 0; playing = true; body.querySelector('#m-play').textContent = '❚❚'; render();
+    }));
+  };
+
+  let iv = setInterval(() => {
+    if (!document.body.contains(body)) { clearInterval(iv); return; }
+    if (playing) {
+      t += 0.5;
+      if (t >= tracks[cur].dur) { cur = (cur + 1) % tracks.length; t = 0; render(); }
+      body.querySelector('#m-progress').style.width = (t / tracks[cur].dur * 100) + '%';
+    }
+  }, 500);
+
+  body.querySelector('#m-play').addEventListener('click', (e) => {
+    playing = !playing;
+    e.currentTarget.textContent = playing ? '❚❚' : '▶';
+    render();
+  });
+  body.querySelector('#m-next').addEventListener('click', () => { cur = (cur + 1) % tracks.length; t = 0; render(); });
+  body.querySelector('#m-prev').addEventListener('click', () => { cur = (cur - 1 + tracks.length) % tracks.length; t = 0; render(); });
+  render();
+};

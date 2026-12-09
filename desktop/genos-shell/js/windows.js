@@ -153,6 +153,10 @@ const GenWindows = {
       calc: GenWindows._calc,
       assistant: GenWindows._assistant,
       'text-editor': GenWindows._editor,
+      'image-viewer': GenWindows._viewer,
+      'browser': GenWindows._browser,
+      'video': GenWindows._video,
+      'music': GenWindows._music,
     };
     const fn = renderers[app.id];
     if (fn) { fn.call(GenWindows, body, app, div); return; }

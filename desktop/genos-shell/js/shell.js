@@ -185,7 +185,10 @@ const GS = {
       });
       GS.state.notifications = GS.state.notifications.slice(0, 30);
       GS.notif.render();
-      if (!GS.state.dnd) GS.notif.toastFlash({ app, title, body, icon });
+      if (!GS.state.dnd) {
+        GS.notif.toastFlash({ app, title, body, icon });
+        window.GenSounds?.notify();
+      }
     },
     render() {
       const list = GS.el('#notif-list'), empty = GS.el('#notif-empty');
@@ -328,6 +331,7 @@ const GS = {
       GS.quick?.hide(); GS.launcher?.hide(); GS.notif.hide();
       const l = GS.el('#lockscreen');
       l.classList.remove('hidden');
+      window.GenSounds?.lock();
       GS.el('#lock-pass').value = '';
       setTimeout(() => GS.el('#lock-pass')?.focus(), 80);
     },
@@ -346,6 +350,7 @@ const GS = {
         } else {
           GS.el('#lock-pass').value = '';
           GS.el('#lock-pass').placeholder = 'Hatalı parola — tekrar deneyin';
+          window.GenSounds?.error();
         }
       });
       GS.el('#lock-power')?.addEventListener('click', () => GS.power.off());
@@ -521,6 +526,7 @@ const GS = {
     if (window.GenLauncher) GenLauncher.init();
     if (window.GenQuick) GenQuick.init();
     if (window.GenWindows) GenWindows.init();
+    if (window.GenSounds) GenSounds.init();
 
     // Native taraftan gelen olaylar
     window.genosEvent = (evt) => GS.bridge.emit(evt);
