@@ -20,7 +20,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 HOOK_DIR="$REPO_DIR/build/chroot-hooks"
 OUT_DIR="$REPO_DIR/out"
 DISTRO="bookworm"
-MIRROR="${GENOS_MIRROR:-http://debian.osuosl.org/debian/}"
+MIRROR="${GENOS_MIRROR:-http://deb.debian.org/debian/}"
 CHROOT="$GENOS_EXPORTS/chroot"
 
 export GENOS_EXPORTS REPO_DIR
