@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark" data-accent="mint" data-perf="balanced">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gen OS — Masaüstü</title>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/shell.css">
+<link rel="stylesheet" href="theme/launcher.css">
+<link rel="stylesheet" href="theme/windows.css">
+</head>
+<body>
+
+<!-- ══════════════════ MASAÜSTÜ ══════════════════ -->
+<div id="desktop" class="desktop">
+  <div id="wallpaper" class="wallpaper"></div>
+  <div id="wallpaper-dim" class="wallpaper-dim"></div>
+
+  <!-- Masaüstü ikonları -->
+  <div id="desktop-icons" class="desktop-icons"></div>
+
+  <!-- Pencere katmanı -->
+  <div id="window-layer" class="window-layer"></div>
+
+  <!-- Masaüstü sağ tık menüsü -->
+  <div id="desktop-menu" class="menu glass hidden" role="menu"></div>
+</div>
+
+<!-- ══════════════════ ÜST PANEL ══════════════════ -->
+<header id="panel" class="panel" role="banner">
+  <div class="panel-left">
+    <button id="panel-logo" class="panel-logo" title="Gen OS Menüsü (Süper)" aria-label="Gen OS menüsü">
+      <img src="assets/logo/genos-logo.svg" alt="" draggable="false">
+    </button>
+    <div class="panel-app">
+      <span id="panel-app-name">Masaüstü</span>
+    </div>
+  </div>
+
+  <div class="panel-center">
+    <button id="panel-ws" class="panel-ws" title="Çalışma alanları">
+      <span class="ws-dot active"></span><span class="ws-dot"></span><span class="ws-dot"></span><span class="ws-dot"></span>
+    </button>
+  </div>
+
+  <div class="panel-right">
+    <div id="tray-perf" class="tray-pill hidden" title="Performans profili">
+      <span class="tray-perf-dot"></span><span id="tray-perf-label">Dengeli</span>
+    </div>
+    <button class="tray-item" id="tray-network" title="Ağ" aria-label="Ağ durumu">
+      <img src="icons/g-network-wireless-symbolic.svg" alt="">
+    </button>
+    <button class="tray-item" id="tray-volume" title="Ses" aria-label="Ses">
+      <img src="icons/g-audio-volume-symbolic.svg" alt="">
+    </button>
+    <button class="tray-item" id="tray-battery" title="Pil" aria-label="Pil">
+      <img src="icons/g-battery-symbolic.svg" alt="">
+      <span id="battery-label" class="tray-sub">—</span>
+    </button>
+    <button class="tray-item tray-clock" id="tray-clock" aria-label="Saat ve bildirimler">
+      <span id="clock-time">--:--</span>
+      <span id="clock-date" class="tray-sub">—</span>
+    </button>
+    <button class="tray-item" id="tray-quick" title="Hızlı Ayarlar" aria-label="Hızlı ayarlar">
+      <img src="icons/g-app-grid-symbolic.svg" alt="">
+    </button>
+  </div>
+</header>
+
+<!-- ══════════════════ DOCK ══════════════════ -->
+<nav id="dock" class="dock" aria-label="Uygulama dock'u">
+  <div id="dock-items" class="dock-items"></div>
+  <div class="dock-sep"></div>
+  <button class="dock-app dock-fixed" data-app="store" title="Gen Mağaza" aria-label="Gen Mağaza">
+    <img src="icons/store.svg" alt="" draggable="false"><span class="dock-dot"></span>
+  </button>
+  <button class="dock-app dock-fixed" data-app="settings" title="Ayarlar" aria-label="Ayarlar">
+    <img src="icons/settings.svg" alt="" draggable="false"><span class="dock-dot"></span>
+  </button>
+</nav>
+
+<!-- ══════════════════ LAUNCHER ══════════════════ -->
+<div id="launcher" class="launcher hidden" role="dialog" aria-label="Uygulama başlatıcı" aria-modal="true">
+  <div class="launcher-backdrop"></div>
+  <div class="launcher-body">
+    <div class="launcher-search-wrap">
+      <img src="icons/g-search-symbolic.svg" alt="" class="launcher-search-icon">
+      <input id="launcher-search" class="launcher-search" type="text" placeholder="Uygulama, dosya veya komut ara…"
+             autocomplete="off" spellcheck="false" aria-label="Ara">
+      <kbd class="launcher-kbd">Esc</kbd>
+    </div>
+
+    <div class="launcher-meta">
+      <div id="launcher-greeting" class="launcher-greeting">
+        <span class="launcher-hello">İyi akşamlar</span>
+        <span class="launcher-user">Hoş geldin</span>
+      </div>
+    </div>
+    <div class="launcher-cats" id="launcher-cats"></div>
+
+    <div id="launcher-results" class="launcher-results scroll-y"></div>
+
+    <div class="launcher-footer">
+      <div class="launcher-hint"><kbd>↑</kbd><kbd>↓</kbd> gezin</div>
+      <div class="launcher-hint"><kbd>↵</kbd> aç</div>
+      <div class="launcher-hint"><kbd>Tab</kbd> kategori</div>
+      <div class="launcher-brand">
+        <img src="assets/logo/genos-logo.svg" alt="">
+        <span>Gen OS <b>1.0</b> · Aurora</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ HIZLI AYARLAR ══════════════════ -->
+<div id="quick" class="quick glass hidden" role="dialog" aria-label="Hızlı ayarlar">
+  <div class="quick-head">
+    <div class="quick-user">
+      <div class="quick-avatar">G</div>
+      <div>
+        <div class="quick-name">Gen Kullanıcı</div>
+        <div class="quick-plan">Yerel hesap · Yönetici</div>
+      </div>
+    </div>
+    <button id="quick-lock" class="quick-icon-btn" title="Kilitle" aria-label="Kilitle">
+      <img src="icons/g-lock-symbolic.svg" alt="">
+    </button>
+  </div>
+
+  <div class="quick-tiles">
+    <button class="q-tile active" data-toggle="wifi">
+      <span class="q-tile-ico"><img src="icons/g-network-wireless-symbolic.svg" alt=""></span>
+      <span class="q-tile-text"><b>Wi-Fi</b><small>GenOS-5G</small></span>
+    </button>
+    <button class="q-tile" data-toggle="bluetooth">
+      <span class="q-tile-ico"><img src="icons/g-globe-symbolic.svg" alt=""></span>
+      <span class="q-tile-text"><b>Bluetooth</b><small>Kapalı</small></span>
+    </button>
+    <button class="q-tile" data-toggle="dnd">
+      <span class="q-tile-ico"><img src="icons/g-bell-symbolic.svg" alt=""></span>
+      <span class="q-tile-text"><b>Sessiz</b><small>Rahatsız etme</small></span>
+    </button>
+    <button class="q-tile" data-toggle="night">
+      <span class="q-tile-ico"><img src="icons/g-display-brightness-symbolic.svg" alt=""></span>
+      <span class="q-tile-text"><b>Gece Işığı</b><small>Kapalı</small></span>
+    </button>
+  </div>
+
+  <div class="quick-sliders">
+    <div class="q-slider-row">
+      <img src="icons/g-display-brightness-symbolic.svg" alt="">
+      <input type="range" min="10" max="100" value="82" id="q-brightness" class="q-slider" aria-label="Parlaklık">
+      <span id="q-brightness-v" class="q-slider-v">82</span>
+    </div>
+    <div class="q-slider-row">
+      <img src="icons/g-audio-volume-symbolic.svg" alt="">
+      <input type="range" min="0" max="100" value="64" id="q-volume" class="q-slider" aria-label="Ses">
+      <span id="q-volume-v" class="q-slider-v">64</span>
+    </div>
+  </div>
+
+  <div class="quick-section">
+    <div class="quick-section-title">Performans</div>
+    <div class="perf-seg" id="perf-seg" role="tablist">
+      <button data-perf="saver" role="tab">Tasarruf</button>
+      <button data-perf="balanced" class="on" role="tab">Dengeli</button>
+      <button data-perf="turbo" role="tab">Turbo</button>
+    </div>
+    <div class="perf-note" id="perf-note">Dengeli — günlük kullanım için ideal</div>
+  </div>
+
+  <div class="quick-grid">
+    <button class="q-mini" id="q-settings"><img src="icons/g-settings-symbolic.svg" alt=""><span>Ayarlar</span></button>
+    <button class="q-mini" id="q-lock2"><img src="icons/g-lock-symbolic.svg" alt=""><span>Kilitle</span></button>
+    <button class="q-mini" id="q-screenshot"><img src="icons/g-screenshot-symbolic.svg" alt=""><span>Ekran</span></button>
+    <button class="q-mini q-power" id="q-power"><img src="icons/g-power-symbolic.svg" alt=""><span>Kapat</span></button>
+  </div>
+
+  <div class="quick-foot">
+    <span id="quick-stats" class="quick-stats">RAM — · CPU —</span>
+  </div>
+</div>
+
+<!-- ══════════════════ BİLDİRİM MERKEZİ ══════════════════ -->
+<aside id="notif-center" class="notif-center glass hidden" aria-label="Bildirim merkezi">
+  <div class="notif-head">
+    <span>Bildirimler</span>
+    <button id="notif-clear" class="notif-clear">Tümünü temizle</button>
+  </div>
+  <div id="notif-list" class="notif-list scroll-y"></div>
+  <div class="notif-empty" id="notif-empty">
+    <img src="icons/g-bell-symbolic.svg" alt="">
+    <span>Bildirim yok</span>
+  </div>
+</aside>
+
+<!-- ══════════════════ TOAST ══════════════════ -->
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<!-- ══════════════════ KİLİT EKRANI ══════════════════ -->
+<div id="lockscreen" class="lockscreen hidden" role="dialog" aria-label="Kilit ekranı">
+  <div class="lock-backdrop"></div>
+  <div class="lock-content">
+    <div class="lock-clock" id="lock-clock">--:--</div>
+    <div class="lock-date" id="lock-date">—</div>
+    <div class="lock-user">
+      <div class="lock-avatar">G</div>
+      <div class="lock-name">Gen Kullanıcı</div>
+    </div>
+    <form id="lock-form" class="lock-form">
+      <input id="lock-pass" class="lock-pass" type="password" placeholder="Parola girin" autocomplete="off" aria-label="Parola">
+      <button type="submit" class="lock-submit" aria-label="Giriş">
+        <img src="icons/g-forward-symbolic.svg" alt="">
+      </button>
+    </form>
+    <div class="lock-hint">Enter'a basın veya parolayı boş bırakın</div>
+  </div>
+  <div class="lock-foot">
+    <button id="lock-power" class="lock-foot-btn" aria-label="Kapat"><img src="icons/g-power-symbolic.svg" alt=""></button>
+  </div>
+</div>
+
+<!-- ══════════════════ KAPATMA EKRANI ══════════════════ -->
+<div id="shutdown" class="shutdown hidden">
+  <div class="shutdown-logo"><img src="assets/logo/genos-logo.svg" alt=""></div>
+  <div class="shutdown-text">Gen OS kapatılıyor…</div>
+  <div class="shutdown-bar"><span></span></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/launcher.js"></script>
+<script src="js/quick.js"></script>
+<script src="js/windows.js"></script>
+<script src="js/apps-content.js"></script>
+</body>
+</html>

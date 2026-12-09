@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gA" x1="0.12" y1="0.02" x2="0.88" y2="0.98">
+      <stop offset="0" stop-color="#3DDC97"/>
+      <stop offset="0.48" stop-color="#22C3E6"/>
+      <stop offset="1" stop-color="#7C5CFF"/>
+    </linearGradient>
+    <linearGradient id="gB" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#CFEFF7"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="inner" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="9" stdDeviation="14" flood-color="#04121A" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- ambient glow -->
+  <circle cx="256" cy="268" r="170" fill="url(#gA)" opacity="0.30" filter="url(#soft)"/>
+
+  <!-- squircle plate -->
+  <rect x="76" y="76" width="360" height="360" rx="118" fill="#0B1220"/>
+  <rect x="76" y="76" width="360" height="360" rx="118" fill="url(#gA)" opacity="0.13"/>
+
+  <!-- orbit ring: gap at bottom-right, comet head at the top end -->
+  <circle cx="256" cy="256" r="139" fill="none" stroke="url(#gA)" stroke-width="27"
+          stroke-linecap="round" stroke-dasharray="643 231" transform="rotate(58 256 256)"/>
+  <circle cx="377" cy="192" r="16" fill="#EAFFFB"/>
+
+  <!-- G mark -->
+  <g filter="url(#inner)">
+    <path d="M331 207c-16-23-42-37-73-37-51 0-90 36-90 86s39 86 90 86c46 0 79-29 86-72h-86v-25h114v14c0 60-48 108-114 108-64 0-116-49-116-111s52-111 116-111c43 0 80 22 100 57z"
+          fill="url(#gB)"/>
+  </g>
+</svg>

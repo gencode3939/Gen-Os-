@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="g_music" x1="0.8535533905932737" y1="0.1464466094067262" x2="0.14644660940672627" y2="0.8535533905932737">
+    <stop offset="0" stop-color="#22C3E6"/><stop offset="1" stop-color="#3DDC97"/>
+  </linearGradient>
+    <filter id="sh_g_music" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <linearGradient id="gloss_g_music" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="0.45" stop-color="#fff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip_g_music"><path d="M 84 32 C 101.732 32, 206.268 32, 180 32 C 195.4 32, 224 60.599999999999994, 224 76 C 224 206.268, 206.268 224, 180 224 C 101.732 224, 66.268 224, 76 224 C 60.599999999999994 224, 32 195.4, 32 180 C 32 49.732, 49.732 32, 76 32 Z"/></clipPath>
+  </defs>
+  <path d="M 84 32 C 101.732 32, 206.268 32, 180 32 C 195.4 32, 224 60.599999999999994, 224 76 C 224 206.268, 206.268 224, 180 224 C 101.732 224, 66.268 224, 76 224 C 60.599999999999994 224, 32 195.4, 32 180 C 32 49.732, 49.732 32, 76 32 Z" fill="url(#g_music)" filter="url(#sh_g_music)"/>
+  <g clip-path="url(#clip_g_music)">
+    <rect x="32" y="32" width="192" height="192" fill="url(#gloss_g_music)"/>
+    <path d="M 84 32 C 101.732 32, 206.268 32, 180 32 C 195.4 32, 224 60.599999999999994, 224 76 C 224 206.268, 206.268 224, 180 224 C 101.732 224, 66.268 224, 76 224 C 60.599999999999994 224, 32 195.4, 32 180 C 32 49.732, 49.732 32, 76 32 Z" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="1.6"/>
+  </g>
+  <g fill="#0A1220" fill-opacity="0.96" filter="url(#sh_g_music)">
+    <path d="M100 122h18l26-20v52l-26-20h-18z" opacity="0.97"/>
+    <path d="M156 122c6 4 6 18 0 22M168 112c12 8 12 32 0 40" fill="none" stroke="#fff"
+      stroke-width="8" stroke-linecap="round" opacity="0.8"/></g>
+</svg>

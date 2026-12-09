@@ -1,0 +1,31 @@
+---
+componentName: Gen OS
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1100px, 760px
+windowPlacement: center
+
+strings:
+  productName:         "Gen OS"
+  shortProductName:    "Gen OS"
+  version:             "1.0 Aurora"
+  shortVersion:        "1.0"
+  versionedName:       "Gen OS 1.0 \"Aurora\""
+  shortVersionedName:  "Gen OS 1.0"
+  bootloaderEntryName: "Gen OS"
+  productUrl:          "https://genos.dev"
+  supportUrl:          "https://genos.dev/destek"
+
+images:
+  productLogo:         "genos-logo.svg"
+  productIcon:         "genos-logo.svg"
+  productWelcome:      "welcome.svg"
+
+slideshow: "show.qml"
+
+style:
+  sidebarBackground:   "#0A1122"
+  sidebarText:         "#F2F6FC"
+  sidebarTextSelect:   "#3DDC97"
+  sidebarTextHighlight:"#22C3E6"
