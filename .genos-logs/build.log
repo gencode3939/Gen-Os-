@@ -1,0 +1,14 @@
+## Ortam
+Wed Dec  9 14:43:01 UTC 2026
+/dev/root       146G   60G   87G  41% /
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       607Mi        13Gi        45Mi       1.5Gi        14Gi
+
+## Araçlar
+debootstrap        /usr/sbin/debootstrap
+mksquashfs         /usr/bin/mksquashfs
+xorriso            /usr/bin/xorriso
+mformat            /usr/bin/mformat
+grub-mkstandalone  /usr/bin/grub-mkstandalone
+
+## Derleme başlangıç: Wed Dec  9 14:43:01 UTC 2026
