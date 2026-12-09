@@ -20,7 +20,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 HOOK_DIR="$REPO_DIR/build/chroot-hooks"
 OUT_DIR="$REPO_DIR/out"
 DISTRO="bookworm"
-MIRROR="${GENOS_MIRROR:-http://debian.osuosl.org/debian/}"
+MIRROR="${GENOS_MIRROR:-http://deb.debian.org/debian/}"
 CHROOT="$GENOS_EXPORTS/chroot"
 
 export GENOS_EXPORTS REPO_DIR
@@ -38,6 +38,8 @@ mkdir -p "$CHROOT"
 
 START_TS=$(date +%s)
 log "═══ Gen OS ISO derlemesi başlıyor ═══"
+# Günlük anında yazılsın (canlı izleme için)
+exec > >(tee -a /GenOS_EXPORTS/build.log) 2>&1 || true
 log "Taban: Debian $DISTRO · Hedef: $MIRROR"
 
 # ── 1) Taban sistemi ──────────────────────────────────────────────
@@ -82,7 +84,9 @@ cleanup_mounts() {
 }
 trap cleanup_mounts EXIT
 
-in_chroot "apt-get update -qq" || warn "apt update kısmen başarısız oldu"
+log "  apt dizinleri güncelleniyor…"
+in_chroot "timeout 300 apt-get update -qq" || warn "apt update kısmen başarısız oldu"
+in_chroot "apt-get -f install -y" || true
 
 # ── 3) Hook'ları sırayla çalıştır ────────────────────────────────
 log "[3/7] Sistem inşa ediliyor (hook'lar)…"
