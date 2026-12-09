@@ -7,8 +7,21 @@
 #  • Sıkılaştırma: PAM, sudo, SSH, kernel parametreleri
 # ═══════════════════════════════════════════════════════════════════
 set -euo pipefail
+
 source "$GENOS_EXPORTS/chroot-common.sh"
 CH="$GENOS_EXPORTS/chroot"
+# ── Gerekli dizinler (paket bağımsız, idempotent) ─────────────────
+for d in \
+  etc/nftables \
+  etc/systemd/system \
+  etc/sudoers.d \
+  etc/security \
+  etc/ssh/sshd_config.d \
+  etc/apt/apt.conf.d \
+  etc/modprobe.d \
+  etc/default \
+  usr/lib/genos \
+; do mkdir -p "$CH/$d" 2>/dev/null || mkdir -p "/GenOS_EXPORTS/chroot/$d"; done
 
 log "Güvenlik katmanları kuruluyor…"
 

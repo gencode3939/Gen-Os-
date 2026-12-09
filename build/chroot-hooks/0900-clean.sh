@@ -4,8 +4,14 @@
 # Hedef: mümkün olan en küçük, en temiz sistem.
 # ═══════════════════════════════════════════════════════════════════
 set -euo pipefail
+
 source "$GENOS_EXPORTS/chroot-common.sh"
 CH="$GENOS_EXPORTS/chroot"
+# ── Gerekli dizinler (paket bağımsız, idempotent) ─────────────────
+for d in \
+  etc/dpkg/dpkg.cfg.d \
+  etc/apt/apt.conf.d \
+; do mkdir -p "$CH/$d" 2>/dev/null || mkdir -p "/GenOS_EXPORTS/chroot/$d"; done
 
 log "Sistem temizleniyor…"
 
