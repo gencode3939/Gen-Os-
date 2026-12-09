@@ -1,0 +1,211 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Gen OS — Design Tokens
+   Tek kaynak: tüm bileşenler yalnızca bu değişkenleri kullanır.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin-400-normal.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin-500-normal.ttf') format('truetype');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin-600-normal.ttf') format('truetype');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin-700-normal.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Outfit';
+  src: url('../fonts/outfit-latin-600-normal.ttf') format('truetype');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Outfit';
+  src: url('../fonts/outfit-latin-700-normal.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-latin-400-normal.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* ── Marka ─────────────────────────────────────────────── */
+  --gen-mint:   #3DDC97;
+  --gen-cyan:   #22C3E6;
+  --gen-violet: #7C5CFF;
+  --gen-rose:   #FF6FB5;
+  --gen-gold:   #FFD37A;
+  --brand: linear-gradient(135deg, #3DDC97 0%, #22C3E6 48%, #7C5CFF 100%);
+
+  /* ── Yüzeyler (koyu) ───────────────────────────────────── */
+  --bg-0: #05070E;
+  --bg-1: #0A1122;
+  --bg-2: #101A2E;
+  --bg-3: #16233B;
+  --bg-4: #1E2E4A;
+  --line: rgba(255,255,255,0.075);
+  --line-strong: rgba(255,255,255,0.16);
+
+  /* ── Metin ─────────────────────────────────────────────── */
+  --text-1: #F2F6FC;
+  --text-2: #A9B7CC;
+  --text-3: #6E7E96;
+
+  /* ── Durum ─────────────────────────────────────────────── */
+  --ok: #3DDC97;
+  --info: #22C3E6;
+  --warn: #FFB547;
+  --err: #FF5C7A;
+
+  /* ── Cam (glassmorphism) ──────────────────────────────── */
+  --glass-1: rgba(13, 21, 38, 0.66);
+  --glass-2: rgba(16, 26, 46, 0.82);
+  --glass-3: rgba(22, 35, 59, 0.92);
+  --glass-hi: rgba(255,255,255,0.055);
+  --blur-1: 20px;
+  --blur-2: 34px;
+
+  /* ── Yarıçap ───────────────────────────────────────────── */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-full: 999px;
+
+  /* ── Gölge ─────────────────────────────────────────────── */
+  --shadow-1: 0 1px 2px rgba(0,0,0,.24), 0 8px 24px rgba(0,0,0,.28);
+  --shadow-2: 0 2px 6px rgba(0,0,0,.30), 0 24px 64px rgba(0,0,0,.45);
+  --shadow-dock: 0 4px 10px rgba(0,0,0,.35), 0 32px 80px rgba(0,0,0,.55);
+  --glow-accent: 0 0 0 1px rgba(61,220,151,.35), 0 0 32px rgba(34,195,230,.25);
+
+  /* ── Hareket ───────────────────────────────────────────── */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 90ms;
+  --t-base: 180ms;
+  --t-slow: 260ms;
+
+  /* ── Boşluk ızgarası ───────────────────────────────────── */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+
+  /* ── Panel ölçüleri ────────────────────────────────────── */
+  --panel-h: 34px;
+  --dock-icon: 52px;
+  --dock-gap: 10px;
+  --win-radius: 14px;
+
+  /* ── Tipografi ─────────────────────────────────────────── */
+  --font-ui: 'Inter', 'DejaVu Sans', system-ui, sans-serif;
+  --font-display: 'Outfit', 'Inter', 'DejaVu Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+}
+
+/* ═══ Açık Tema ═══════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg-0: #EEF1F6;
+  --bg-1: #FFFFFF;
+  --bg-2: #F4F6FA;
+  --bg-3: #FFFFFF;
+  --bg-4: #E9EEF6;
+  --line: rgba(10, 22, 40, 0.08);
+  --line-strong: rgba(10, 22, 40, 0.16);
+  --text-1: #0B1220;
+  --text-2: #45536B;
+  --text-3: #7B8798;
+  --glass-1: rgba(255, 255, 255, 0.62);
+  --glass-2: rgba(250, 252, 255, 0.82);
+  --glass-3: rgba(255, 255, 255, 0.94);
+  --glass-hi: rgba(255,255,255,0.7);
+  --shadow-1: 0 1px 2px rgba(20,40,70,.10), 0 8px 24px rgba(20,40,70,.10);
+  --shadow-2: 0 2px 6px rgba(20,40,70,.10), 0 24px 64px rgba(20,40,70,.16);
+  --shadow-dock: 0 4px 10px rgba(20,40,70,.12), 0 32px 80px rgba(20,40,70,.18);
+}
+
+/* ═══ Vurgu Tonları ════════════════════════════════════════ */
+[data-accent="mint"]   { --accent: #3DDC97; --accent-2: #22C3E6; }
+[data-accent="cyan"]   { --accent: #22C3E6; --accent-2: #2F7BFF; }
+[data-accent="violet"] { --accent: #7C5CFF; --accent-2: #B36BFF; }
+[data-accent="rose"]   { --accent: #FF6FB5; --accent-2: #B36BFF; }
+[data-accent="gold"]   { --accent: #FFD37A; --accent-2: #FF9E7A; }
+
+/* ═══ Performans Profilleri ════════════════════════════════ */
+/* "patates" — zayıf donanım: tüm ağır görsel efektler kapanır   */
+[data-perf="potato"] {
+  --blur-1: 0px;
+  --blur-2: 0px;
+  --glass-1: rgba(13, 21, 38, 0.96);
+  --glass-2: rgba(16, 26, 46, 0.98);
+  --glass-3: rgba(22, 35, 59, 1);
+  --shadow-1: 0 1px 2px rgba(0,0,0,.5);
+  --shadow-2: 0 2px 8px rgba(0,0,0,.6);
+  --shadow-dock: 0 2px 8px rgba(0,0,0,.6);
+  --t-fast: 0ms; --t-base: 0ms; --t-slow: 0ms;
+}
+[data-perf="potato"] .no-potato { display: none !important; }
+[data-perf="potato"] * {
+  animation-duration: 0ms !important;
+  transition-duration: 0ms !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-perf="balanced"] { --blur-1: 12px; --blur-2: 20px; }
+[data-perf="turbo"] { --blur-1: 26px; --blur-2: 44px; }
+
+/* ═══ Temel ════════════════════════════════════════════════ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  cursor: default;
+}
+button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+input { font-family: inherit; color: inherit; }
+::selection { background: rgba(61,220,151,.3); }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,.12); border-radius: 99px;
+  border: 2px solid transparent; background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgba(255,255,255,.22); }
+
+.scroll-y { overflow-y: auto; overflow-x: hidden; }
+
+.hidden { display: none !important; }
+
+/* Odak halkası: klavye erişilebilirliği */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Yardımcı: cam panel */
+.glass {
+  background: var(--glass-2);
+  backdrop-filter: blur(var(--blur-2)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur-2)) saturate(160%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-2), inset 0 1px 0 var(--glass-hi);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

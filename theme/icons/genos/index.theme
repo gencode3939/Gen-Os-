@@ -1,0 +1,25 @@
+[Icon Theme]
+Name=GenOS
+Comment=Gen OS — Sakin Lüks ikon seti
+Inherits=hicolor
+Directories=scalable,256x256/apps,256x256/mimetypes,256x256/places
+
+[scalable]
+Size=24
+Type=Scalable
+Context=Applications
+
+[256x256/apps]
+Size=256
+Type=Fixed
+Context=Applications
+
+[256x256/mimetypes]
+Size=256
+Type=Fixed
+Context=MimeTypes
+
+[256x256/places]
+Size=256
+Type=Fixed
+Context=Places

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="g_folderpictures" x1="0.8535533905932737" y1="0.1464466094067262" x2="0.14644660940672627" y2="0.8535533905932737">
+    <stop offset="0" stop-color="#FF9E7A"/><stop offset="1" stop-color="#FF6FB5"/>
+  </linearGradient>
+    <filter id="sh_g_folderpictures" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <linearGradient id="gloss_g_folderpictures" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="0.45" stop-color="#fff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip_g_folderpictures"><path d="M 84 32 C 101.732 32, 206.268 32, 180 32 C 195.4 32, 224 60.599999999999994, 224 76 C 224 206.268, 206.268 224, 180 224 C 101.732 224, 66.268 224, 76 224 C 60.599999999999994 224, 32 195.4, 32 180 C 32 49.732, 49.732 32, 76 32 Z"/></clipPath>
+  </defs>
+  <path d="M 84 32 C 101.732 32, 206.268 32, 180 32 C 195.4 32, 224 60.599999999999994, 224 76 C 224 206.268, 206.268 224, 180 224 C 101.732 224, 66.268 224, 76 224 C 60.599999999999994 224, 32 195.4, 32 180 C 32 49.732, 49.732 32, 76 32 Z" fill="url(#g_folderpictures)" filter="url(#sh_g_folderpictures)"/>
+  <g clip-path="url(#clip_g_folderpictures)">
+    <rect x="32" y="32" width="192" height="192" fill="url(#gloss_g_folderpictures)"/>
+    <path d="M 84 32 C 101.732 32, 206.268 32, 180 32 C 195.4 32, 224 60.599999999999994, 224 76 C 224 206.268, 206.268 224, 180 224 C 101.732 224, 66.268 224, 76 224 C 60.599999999999994 224, 32 195.4, 32 180 C 32 49.732, 49.732 32, 76 32 Z" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="1.6"/>
+  </g>
+  <g fill="#FFFFFF" fill-opacity="0.96" filter="url(#sh_g_folderpictures)">
+    <rect x="86" y="96" width="84" height="64" rx="10" opacity="0.95"/>
+    <circle cx="112" cy="118" r="8" fill="#0B1220" opacity="0.45"/>
+    <path d="M92 150l22-24 16 16 12-12 18 20" fill="none" stroke="#0B1220" stroke-width="9"
+      stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/></g>
+</svg>
